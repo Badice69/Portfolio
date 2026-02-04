@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# sources (internal documentation)
+/_sources/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
