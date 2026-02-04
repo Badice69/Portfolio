@@ -1,4 +1,4 @@
-import { Section, SectionHeader } from "@/components/sections/Section";
+import { Section } from "@/components/sections/Section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";

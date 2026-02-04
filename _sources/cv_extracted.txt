@@ -1,0 +1,68 @@
+Badice Chaalane
+
+Étudiant en 3ème année de BUT GEII
+
+Je travaille sur des projets de bout en bout : intégration terrain,
+paramétrage, tests, validation des données et mise en service. Je
+vise une école d'ingénieur en apprentissage pour évoluer vers
+des fonctions d'ingénierie en automatisme/supervision.
+
+Expériences                                                                 Formation
+
+        Alternant -      Participation à de nombreux projets de              BUT - GEII
+        Intégrateur GTB  monitoring énergétique et de supervision GTB,       Parcours Automatisme &
+Chez ABC Automation      de l'intégration terrain au paramétrage puis à la   Informatique industrielle
+                         validation des données.                             IUT Lyon 1, Villeurbanne
+Oct. 2025 - Aout 2026                                                        Depuis Sept. 2023
+
+Intégration d'équipements terrain                                            Échange universitaire
+Configuration et programmation GTB/supervision/EMS                           Collège Lionel Groulx , Quebéc
+Diagnostic et fiabilisation des équipements
+Rédaction technique (DOE, AF...)                                             Janv. - Mai 2025
+
+                                                                              BAC Général
+                                                                              Spécialités Math et NSI
+                                                                              Lycée de La Côtière, La Boisse
+
+                                                                             Sept. 2020 - Juin 2023
+
+        Stagiaire -      Simulation d'un projet de l'analyse fonctionnelle  Compétences
+        Automaticien     à la programmation jusqu'à l'intégration IHM.
+Chez ASPI - Groupe SIT   Travail mené en logique de validation et           Logiciels :
+                         d'amélioration d'un support de formation interne.        PME / EBO (GTB/EMS)
+Juin 2025 - Aout 2025                                                             Unity Pro / ControlExpert
+                                                                                  TIA Portal
+
+Rédaction d'une analyse fonctionnelle à partir de P&IDs                     Langages :
+
+Programmation de plusieurs séquences de process (NEP/CIP)                   LD / ST / SFC (IEC 61131-3)
+
+Intégration supervision                                                     MQTT (IOT)
+
+Proposition d'optimisation des tâches (Scrypts Python).                     Python (scripts, data)
+
+                                                                            PHP/SQL (data)
+
+                                                                            Protocoles de communications :
+
+                                                                            Modbus TCP/RTU, OPC,
+
+Échange                  Projet type immersion en entreprise avec des       Zigbee, LoRaWAN
+
+         Universitaire   revues hebdomadaires aux cotés d'ingénieurs.       Langues
+Collège Lionel Groulx    Développement d'un système complet mêlant
+Janv. 2025 - Mai 2025    web + backend + traitement 3D + IoT.                Anglais : Courant
+                                                                             Espagnol : Notions
+Architecture end-to-end
+Pipeline 3D automatisé                                                      Informations
+
+Développement embarqué ESP32                                                +33668567850
+Gestion de projet "industrielle"
+
+                                                                            badicechaalane@gmail.com
+
+                                                                            112 rue des Écorchats,
+                                                                            01120 Montluel
+
+                                                                            Permis B & A2 + Véhiculé
+

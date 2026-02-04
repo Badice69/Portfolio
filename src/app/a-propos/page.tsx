@@ -105,7 +105,7 @@ export default function AProposPage() {
           subtitle="Mon parcours académique"
         />
         <div className="space-y-6">
-          {formations.map((formation, index) => (
+          {formations.map((formation) => (
             <Card key={formation.id} className="overflow-hidden">
               <div className="md:flex">
                 <div className="bg-accent/10 p-6 md:w-48 flex flex-col justify-center items-center text-center">
