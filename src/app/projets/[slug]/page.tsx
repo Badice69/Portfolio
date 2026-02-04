@@ -3,7 +3,35 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { gestionParcProject, projects } from "@/lib/data";
+import {
+  gestionParcProject,
+  hologramme3DProject,
+  detecteurBruitProject,
+  distributeurProject,
+  projects
+} from "@/lib/data";
+
+// Type pour les projets détaillés (certains champs sont optionnels)
+type ProjectDetails = {
+  slug: string;
+  title: string;
+  subtitle: string;
+  context: { title: string; content: string };
+  architecture: { title: string; mermaid: string };
+  stack: { title: string; items: { category: string; technologies: string; justification: string }[] };
+  difficulties: { title: string; items: { problem: string; solution: string }[] };
+  results: { title: string; achievements: string[]; improvements: string[] };
+  api?: { title: string; endpoints: { method: string; route: string; description: string }[] };
+  database?: { title: string; tables: { name: string; description: string; fields: string }[] };
+};
+
+// Map des projets détaillés par slug
+const projectDetailsMap: Record<string, ProjectDetails | null> = {
+  "gestion-parc-materiel": gestionParcProject,
+  "hologramme-3d": hologramme3DProject,
+  "detecteur-bruit-bibliotheque": detecteurBruitProject,
+  "distributeur-automatique": distributeurProject,
+};
 import { ArrowLeft, Calendar, CheckCircle, Code, Database, Lightbulb, Server, Users, Wrench } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -41,8 +69,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
-  // Pour l'instant, seul le projet gestion-parc-materiel a des données détaillées
-  const projectDetails = slug === "gestion-parc-materiel" ? gestionParcProject : null;
+  // Récupérer les détails du projet s'ils existent
+  const projectDetails = projectDetailsMap[slug] || null;
 
   return (
     <>
@@ -169,77 +197,81 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </Section>
 
-          {/* API REST */}
-          <Section>
-            <SectionHeader title={projectDetails.api.title} />
-            <Card>
-              <CardContent className="pt-6">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b">
-                        <th className="text-left py-2 px-2 font-medium">Méthode</th>
-                        <th className="text-left py-2 px-2 font-medium">Route</th>
-                        <th className="text-left py-2 px-2 font-medium">Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {projectDetails.api.endpoints.map((endpoint, i) => (
-                        <tr key={i} className="border-b last:border-0">
-                          <td className="py-2 px-2">
-                            <Badge
-                              variant={
-                                endpoint.method === "GET"
-                                  ? "secondary"
-                                  : endpoint.method === "POST"
-                                  ? "accent"
-                                  : "outline"
-                              }
-                              className="font-mono text-xs"
-                            >
-                              {endpoint.method}
-                            </Badge>
-                          </td>
-                          <td className="py-2 px-2 font-mono text-xs text-muted-foreground">
-                            {endpoint.route}
-                          </td>
-                          <td className="py-2 px-2 text-muted-foreground">
-                            {endpoint.description}
-                          </td>
+          {/* API REST - uniquement si le projet a une API */}
+          {projectDetails.api && (
+            <Section>
+              <SectionHeader title={projectDetails.api.title} />
+              <Card>
+                <CardContent className="pt-6">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="border-b">
+                          <th className="text-left py-2 px-2 font-medium">Méthode</th>
+                          <th className="text-left py-2 px-2 font-medium">Route</th>
+                          <th className="text-left py-2 px-2 font-medium">Description</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="mt-4 text-sm text-muted-foreground text-center">
-                  Extrait des 25+ endpoints de l&apos;API REST
-                </p>
-              </CardContent>
-            </Card>
-          </Section>
+                      </thead>
+                      <tbody>
+                        {projectDetails.api.endpoints.map((endpoint, i) => (
+                          <tr key={i} className="border-b last:border-0">
+                            <td className="py-2 px-2">
+                              <Badge
+                                variant={
+                                  endpoint.method === "GET"
+                                    ? "secondary"
+                                    : endpoint.method === "POST"
+                                    ? "accent"
+                                    : "outline"
+                                }
+                                className="font-mono text-xs"
+                              >
+                                {endpoint.method}
+                              </Badge>
+                            </td>
+                            <td className="py-2 px-2 font-mono text-xs text-muted-foreground">
+                              {endpoint.route}
+                            </td>
+                            <td className="py-2 px-2 text-muted-foreground">
+                              {endpoint.description}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="mt-4 text-sm text-muted-foreground text-center">
+                    Extrait des 25+ endpoints de l&apos;API REST
+                  </p>
+                </CardContent>
+              </Card>
+            </Section>
+          )}
 
-          {/* Base de données */}
-          <Section className="bg-muted/30">
-            <SectionHeader title={projectDetails.database.title} />
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {projectDetails.database.tables.map((table) => (
-                <Card key={table.name}>
-                  <CardHeader className="pb-2">
-                    <div className="flex items-center gap-2">
-                      <Database className="h-5 w-5 text-accent" />
-                      <CardTitle className="text-lg font-mono">{table.name}</CardTitle>
-                    </div>
-                    <CardDescription>{table.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs font-mono text-muted-foreground">
-                      {table.fields}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </Section>
+          {/* Base de données - uniquement si le projet a une BDD */}
+          {projectDetails.database && (
+            <Section className="bg-muted/30">
+              <SectionHeader title={projectDetails.database.title} />
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {projectDetails.database.tables.map((table) => (
+                  <Card key={table.name}>
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center gap-2">
+                        <Database className="h-5 w-5 text-accent" />
+                        <CardTitle className="text-lg font-mono">{table.name}</CardTitle>
+                      </div>
+                      <CardDescription>{table.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-xs font-mono text-muted-foreground">
+                        {table.fields}
+                      </p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </Section>
+          )}
 
           {/* Résultats */}
           <Section>
