@@ -1,7 +1,7 @@
 import { Section, SectionHeader } from "@/components/sections/Section";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { formations, personalInfo } from "@/lib/data";
+import { formations, formationsComplementaires, personalInfo } from "@/lib/data";
 import { GraduationCap, MapPin, Target, User } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -129,6 +129,36 @@ export default function AProposPage() {
               </div>
             </Card>
           ))}
+        </div>
+
+        {/* Formations complémentaires */}
+        <div className="mt-12">
+          <h3 className="text-xl font-semibold mb-6">Formations complémentaires</h3>
+          <div className="space-y-4">
+            {formationsComplementaires.map((formation) => (
+              <Card key={formation.id}>
+                <div className="md:flex">
+                  <div className="bg-accent/5 p-4 md:w-40 flex flex-col justify-center items-center text-center">
+                    <p className="text-sm font-medium text-accent">{formation.period}</p>
+                  </div>
+                  <div className="flex-1 p-4">
+                    <CardHeader className="p-0 pb-2">
+                      <CardTitle className="text-base">{formation.title}</CardTitle>
+                      <CardDescription>{formation.subtitle}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                      <p className="text-sm text-accent font-medium mb-1">
+                        {formation.institution}
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        {formation.description}
+                      </p>
+                    </CardContent>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
         </div>
       </Section>
 

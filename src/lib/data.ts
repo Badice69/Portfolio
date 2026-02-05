@@ -7,8 +7,8 @@ export const personalInfo = {
   email: "badicechaalane@gmail.com",
   phone: "+33 6 68 56 78 50",
   address: "112 rue des Écorchats, 01120 Montluel",
-  linkedin: "https://linkedin.com/in/badicechaalane", // À personnaliser
-  github: "https://github.com/badicechaalane", // À personnaliser
+  linkedin: "www.linkedin.com/in/badice-chaalane",
+  github: "https://github.com/Badice69",
   permits: "Permis B & A2 + Véhiculé",
   photo: "/images/projects/Image_Principal_ou_on_mevoit_entrain_de_presenter_un_projet.jpg",
 };
@@ -40,6 +40,18 @@ export const formations = [
     period: "Sept. 2020 - Juin 2023",
     description:
       "Baccalauréat général avec spécialités scientifiques et informatique.",
+  },
+];
+
+export const formationsComplementaires = [
+  {
+    id: "pme-schneider",
+    title: "EcoStruxure Power Monitoring Expert (PME)",
+    subtitle: "Formation professionnelle individuelle",
+    institution: "Schneider Electric",
+    period: "2025",
+    description:
+      "Formation privée sur le logiciel PME de Schneider Electric : supervision énergétique, configuration de tableaux de bord, analyse de la qualité de l'énergie, gestion des alarmes et rapports de consommation.",
   },
 ];
 

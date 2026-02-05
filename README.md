@@ -213,7 +213,3 @@ Le site est optimisé pour de bonnes performances Lighthouse :
 ## Licence
 
 Projet personnel - Badice Chaalane
-
----
-
-Développé avec Next.js et beaucoup de passion.
