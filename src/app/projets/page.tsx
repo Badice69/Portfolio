@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { projects } from "@/lib/data";
 import { ArrowRight, Calendar, Folder, Users } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -35,9 +36,19 @@ export default function ProjetsPage() {
           {projects.map((project) => (
             <Card key={project.slug} className="overflow-hidden">
               <div className="lg:flex">
-                {/* Project image placeholder */}
-                <div className="bg-gradient-to-br from-accent/20 to-accent/5 lg:w-80 h-48 lg:h-auto flex items-center justify-center">
-                  <Folder className="h-16 w-16 text-accent/50" />
+                {/* Project image */}
+                <div className="relative bg-gradient-to-br from-accent/20 to-accent/5 lg:w-80 h-48 lg:h-auto flex items-center justify-center">
+                  {project.thumbnail ? (
+                    <Image
+                      src={project.thumbnail}
+                      alt={`Aperçu du projet ${project.title}`}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 320px"
+                    />
+                  ) : (
+                    <Folder className="h-16 w-16 text-accent/50" />
+                  )}
                 </div>
 
                 <div className="flex-1">

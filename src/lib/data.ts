@@ -10,6 +10,7 @@ export const personalInfo = {
   linkedin: "https://linkedin.com/in/badicechaalane", // À personnaliser
   github: "https://github.com/badicechaalane", // À personnaliser
   permits: "Permis B & A2 + Véhiculé",
+  photo: "/images/projects/Image_Principal_ou_on_mevoit_entrain_de_presenter_un_projet.jpg",
 };
 
 export const formations = [
@@ -206,7 +207,7 @@ export const projects = [
     subtitle: "Système d'hologramme par persistance rétinienne",
     description:
       "Création d'un système d'affichage holographique 3D basé sur la rotation d'une matrice LED 64x64. L'utilisateur peut envoyer un modèle 3D via une interface web, qui est ensuite affiché en temps réel grâce à la persistance rétinienne.",
-    thumbnail: "/images/projects/hologramme-thumb.png",
+    thumbnail: "/images/projects/magicFruits.jpeg",
     tags: ["ESP32", "MQTT", "Python", "Open3D", "FreeRTOS", "IA (CLIP)"],
     featured: true,
     date: "Mai 2025",
@@ -220,7 +221,7 @@ export const projects = [
     subtitle: "Application web de gestion pour l'IUT Lyon 1 GEII",
     description:
       "Application web complète permettant la gestion du matériel pédagogique du département GEII : emprunts, maintenances, suivi des retards avec notifications automatiques.",
-    thumbnail: "/images/projects/gestion-parc-thumb.png",
+    thumbnail: "/images/projects/Vue_du_SIteWeb_Gestionmateriel_Connecteraveclecompteadmin.PNG",
     tags: ["Python", "Flask", "MySQL", "JavaScript", "Chart.js"],
     featured: true,
     date: "Janvier 2026",
@@ -234,7 +235,7 @@ export const projects = [
     subtitle: "Système de monitoring sonore pour bibliothèque",
     description:
       "Boîtier connecté permettant de mesurer le niveau sonore dans les salles de travail de groupe d'une bibliothèque, avec affichage LED d'avertissement et supervision à distance via interface web.",
-    thumbnail: "/images/projects/detecteur-bruit-thumb.png",
+    thumbnail: "/images/projects/Carte_electronique_bibliotheque.jpeg",
     tags: ["Microcontrôleur", "Capteur sonore", "Web", "IoT"],
     featured: false,
     date: "2024",
@@ -248,7 +249,7 @@ export const projects = [
     subtitle: "Programmation d'un distributeur snacking & boissons chaudes",
     description:
       "Conception, simulation et programmation d'un distributeur automatique combinant snacks et boissons chaudes, avec interface tactile IHM et modes de fonctionnement multiples (automatique, rechargement, maintenance).",
-    thumbnail: "/images/projects/distributeur-thumb.png",
+    thumbnail: "/images/projects/photo_IHM_Distributeur.png",
     tags: ["Unity Pro XL", "Vijeo Designer", "Automate", "IHM", "GRAFCET"],
     featured: false,
     date: "2024",

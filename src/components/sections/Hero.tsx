@@ -1,21 +1,33 @@
 import { personalInfo } from "@/lib/data";
 import { ArrowRight, Download, Mail } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "../ui/button";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 -z-10 h-full w-full bg-background">
-        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f0a_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f0a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-        <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-accent/20 blur-[100px]"></div>
-      </div>
+    <section className="relative overflow-hidden min-h-[90vh] flex items-center">
+      {/* Background image */}
+      {personalInfo.photo && (
+        <div className="absolute inset-0 -z-20">
+          <Image
+            src={personalInfo.photo}
+            alt=""
+            fill
+            className="object-cover object-[center_25%]"
+            priority
+            quality={90}
+          />
+        </div>
+      )}
+
+      {/* Dark overlay gradient for readability */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/85 to-background/60"></div>
 
       <div className="container-custom py-24 md:py-32 lg:py-40">
         <div className="mx-auto max-w-3xl text-center">
           {/* Status badge */}
-          <div className="mb-8 inline-flex items-center rounded-full border border-border bg-background px-4 py-1.5 text-sm">
+          <div className="mb-6 inline-flex items-center rounded-full border border-border bg-background/80 backdrop-blur-sm px-4 py-1.5 text-sm">
             <span className="mr-2 h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
             Disponible pour une école d&apos;ingénieur en apprentissage
           </div>
@@ -67,19 +79,19 @@ export function Hero() {
 
           {/* Key points */}
           <div className="mt-16 grid gap-4 sm:grid-cols-3">
-            <div className="rounded-lg border border-border bg-card p-4">
+            <div className="rounded-lg border border-border bg-card/80 backdrop-blur-sm p-4">
               <div className="text-2xl font-bold text-accent">GTB/EMS</div>
               <div className="text-sm text-muted-foreground">
                 Supervision & Monitoring énergétique
               </div>
             </div>
-            <div className="rounded-lg border border-border bg-card p-4">
+            <div className="rounded-lg border border-border bg-card/80 backdrop-blur-sm p-4">
               <div className="text-2xl font-bold text-accent">IEC 61131-3</div>
               <div className="text-sm text-muted-foreground">
                 Programmation automates (LD/ST/SFC)
               </div>
             </div>
-            <div className="rounded-lg border border-border bg-card p-4">
+            <div className="rounded-lg border border-border bg-card/80 backdrop-blur-sm p-4">
               <div className="text-2xl font-bold text-accent">Python</div>
               <div className="text-sm text-muted-foreground">
                 Scripts, data & automatisation
