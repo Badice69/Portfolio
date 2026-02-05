@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/_sources/"],
     },
-    sitemap: "https://badicechaalane.fr/sitemap.xml",
+    sitemap: "https://portfolio-delta-three-80.vercel.app//sitemap.xml",
   };
 }

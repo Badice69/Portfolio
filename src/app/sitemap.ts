@@ -2,7 +2,7 @@ import { projects } from "@/lib/data";
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://badicechaalane.fr";
+  const baseUrl = "https://portfolio-delta-three-80.vercel.app/";
 
   const staticPages = [
     "",

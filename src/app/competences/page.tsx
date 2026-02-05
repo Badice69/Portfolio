@@ -167,6 +167,18 @@ export default function CompetencesPage() {
               </p>
             </CardContent>
           </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">EcoStruxure PME</CardTitle>
+              <CardDescription>Schneider Electric</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">
+                Formation individuelle sur Power Monitoring Expert : supervision
+                énergétique, tableaux de bord, qualité de l&apos;énergie et rapports.
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </Section>
     </>

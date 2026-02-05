@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    url: "https://badicechaalane.fr",
+    url: "https://portfolio-delta-three-80.vercel.app/",
     siteName: "Portfolio Badice Chaalane",
     title: "Badice Chaalane | Portfolio",
     description:

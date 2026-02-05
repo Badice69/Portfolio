@@ -7,7 +7,7 @@ export const personalInfo = {
   email: "badicechaalane@gmail.com",
   phone: "+33 6 68 56 78 50",
   address: "112 rue des Écorchats, 01120 Montluel",
-  linkedin: "www.linkedin.com/in/badice-chaalane",
+  linkedin: "https://www.linkedin.com/in/badice-chaalane",
   github: "https://github.com/Badice69",
   permits: "Permis B & A2 + Véhiculé",
   photo: "/images/projects/Image_Principal_ou_on_mevoit_entrain_de_presenter_un_projet.jpg",
